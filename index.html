@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Timed Typing Test</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- defer lets javascript find the elements after the browser reads the html -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- the outer frame holds all four pastel cards -->
+    <div class="page-wrap">
+
+        <header class="masthead card">
+            <h1>Timed Typing Test</h1>
+            <p>
+                Type the passage exactly, including spaces and punctuation.
+                The clock starts with your first character.
+            </p>
+        </header>
+
+        <main>
+            <section class="test-card card" aria-labelledby="passage-heading">
+                <h2 id="passage-heading">Your passage</h2>
+
+                <!-- javascript puts the current passage inside this paragraph -->
+                <div id="origin-text">
+                    <p></p>
+                </div>
+
+                <label for="test-area">Type the passage here</label>
+
+                <!-- javascript changes the state to control the border color -->
+                <div class="test-wrapper" data-state="ready">
+                    <textarea id="test-area" rows="3" placeholder="Start typing here..." aria-describedby="test-status"
+                        spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+                </div>
+
+                <div class="test-actions">
+                    <p id="test-status" role="status">Ready to type.</p>
+                    <button id="reset" type="button">Start Over</button>
+                </div>
+            </section>
+
+            <!-- these cards stack when the screen gets narrow -->
+            <div class="results-grid">
+
+                <section class="stats-card card" aria-labelledby="stats-heading">
+                    <h2 id="stats-heading">Current attempt</h2>
+
+                    <!-- dt holds the label and dd holds its current value -->
+                    <dl class="stats-list">
+                        <div class="time-stat" id="clock">
+                            <dt>Time</dt>
+                            <dd class="timer">00:00:00</dd>
+                        </div>
+
+                        <div class="small-stat">
+                            <dt>Words per minute</dt>
+                            <dd id="wpm">0</dd>
+                        </div>
+
+                        <div class="small-stat">
+                            <dt>Errors</dt>
+                            <dd id="errors">0</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="scores-card card" aria-labelledby="scores-heading">
+                    <h2 id="scores-heading">Scoreboard</h2>
+
+                    <!-- each saved wpm becomes a numbered list item -->
+                    <ol id="score-list" aria-label="Top three scores by words per minute"></ol>
+
+                    <p id="empty-scores">
+                        Finish a passage to record your first WPM score.
+                    </p>
+
+                    <!-- show this only if the browser blocks local storage -->
+                    <p id="storage-notice" hidden>
+                        Scores are available for this visit only.
+                    </p>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
